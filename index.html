@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f2ecd9">
+    <meta name="description" content="Play IsraelTetris, a classic block-stacking game inspired by IsraelCraft.">
+    <title>IsraelTetris — IsraelCraft Arcade</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="wrap topbar-inner">
+        <span><span class="status-dot" aria-hidden="true"></span> ISRAELCRAFT ARCADE // NOW PLAYING</span>
+        <span>ONE MORE ROUND • HIGH SCORES • NO LAG</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap nav-row">
+        <a class="brand" href="#home" aria-label="IsraelTetris home">
+          <span class="brand-mark" aria-hidden="true">IT</span>
+          <span><strong>ISRAELTETRIS</strong><small>community arcade // est. today</small></span>
+        </a>
+        <nav class="navlinks" aria-label="Main navigation">
+          <a href="#game">Play</a>
+          <a href="#how-to-play">How to play</a>
+          <a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="wrap hero-content">
+          <p class="eyebrow">Department of block-based recreation</p>
+          <h1>Stack up.<br><span>Stay awhile.</span></h1>
+          <p class="hero-copy">A little arcade classic for the IsraelCraft community. Clear lines, chase your high score, and try not to blame the lag.</p>
+          <a class="button button-primary" href="#game">ENTER THE ARCADE <span aria-hidden="true">↓</span></a>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Arcade announcements">
+        <div class="ticker-track" aria-hidden="true">✦ ARCADE OPEN ✦ CLEAR FOUR LINES FOR A TETRIS ✦ PIERSON STILL CLAIMS THE SCOREBOARD IS BUGGED ✦ ARCADE OPEN ✦ CLEAR FOUR LINES FOR A TETRIS ✦ PIERSON STILL CLAIMS THE SCOREBOARD IS BUGGED ✦</div>
+      </div>
+
+      <section class="game-section" id="game">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Now loading</p>
+              <h2>The main event.</h2>
+            </div>
+            <p>Classic rules. Very official scoreboard. Questionable bragging rights.</p>
+          </div>
+
+          <div class="game-shell">
+            <div class="game-topline">
+              <span class="game-label"><span class="status-dot" aria-hidden="true"></span> ISRAELCRAFT ARCADE</span>
+              <span class="round-label">GAME NO. <span id="game-number">001</span></span>
+            </div>
+            <div class="game-layout">
+              <div class="board-wrap">
+                <canvas id="game-board" width="300" height="600" role="img" aria-label="Tetris game board. Use the arrow keys to play." tabindex="0"></canvas>
+                <p class="game-status" id="game-status" aria-live="polite">Ready when you are. Start a new game!</p>
+              </div>
+              <aside class="game-sidebar" aria-label="Game information">
+                <div class="score-card">
+                  <span class="panel-label">Current score</span>
+                  <strong id="score">000000</strong>
+                </div>
+                <div class="stats-row">
+                  <div class="stat-card"><span class="panel-label">Lines</span><strong id="lines">00</strong></div>
+                  <div class="stat-card"><span class="panel-label">Level</span><strong id="level">01</strong></div>
+                </div>
+                <div class="preview-card">
+                  <span class="panel-label">Next piece</span>
+                  <canvas id="next-piece" width="120" height="100" role="img" aria-label="Next piece preview"></canvas>
+                </div>
+                <div class="button-stack">
+                  <button class="button button-primary" id="start-button" type="button">START GAME</button>
+                  <button class="button" id="pause-button" type="button" disabled>PAUSE <kbd>P</kbd></button>
+                </div>
+                <p class="sidebar-hint">The next piece is always on file. The rest is up to you.</p>
+              </aside>
+            </div>
+            <div class="game-foot">
+              <span>OFFICIAL-ISH ISRAELCRAFT SCOREKEEPING</span>
+              <span id="best-score">PERSONAL BEST: 000000</span>
+            </div>
+          </div>
+
+          <div class="touch-controls" aria-label="Touch controls">
+            <button type="button" data-action="left" aria-label="Move left">←</button>
+            <button type="button" data-action="rotate" aria-label="Rotate piece">↻</button>
+            <button type="button" data-action="right" aria-label="Move right">→</button>
+            <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+            <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-to-play">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The rules of the land</p>
+              <h2>Easy to learn.<br>Hard to put down.</h2>
+            </div>
+            <p>Make complete rows to clear them. Keep stacking, keep scoring, and don't let the blocks reach the top.</p>
+          </div>
+          <div class="instruction-grid">
+            <article class="instruction-card">
+              <span class="instruction-number">01</span>
+              <h3>Move & rotate</h3>
+              <p>Use your arrow keys to move pieces. Press ↑ or X to rotate them into place.</p>
+              <div class="key-row"><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><kbd>↑</kbd></div>
+            </article>
+            <article class="instruction-card">
+              <span class="instruction-number">02</span>
+              <h3>Clear the rows</h3>
+              <p>Fill a horizontal row with blocks to clear it. More lines at once means more points.</p>
+              <div class="line-illustration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+            <article class="instruction-card">
+              <span class="instruction-number">03</span>
+              <h3>Beat your best</h3>
+              <p>Every game saves your personal best on this device. The scoreboard never forgets.</p>
+              <span class="best-stamp">HIGH SCORE HUNTER</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="about">
+        <div class="wrap about-box">
+          <div>
+            <p class="eyebrow">A dispatch from the arcade</p>
+            <h2>Small game.<br>Big tournament energy.</h2>
+          </div>
+          <p>IsraelTetris is a tiny browser arcade built for the IsraelCraft community. No downloads, no accounts, no complicated rules. Just blocks, a high score, and the inevitable rematch.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <div><strong>ISRAELTETRIS</strong><br><span>Part of the IsraelCraft community arcade.</span></div>
+        <span class="classified">OFFICIAL-ISH</span>
+        <span>Built for fun. Not affiliated with Mojang or Microsoft.</span>
+      </div>
+    </footer>
+  </body>
+</html>
