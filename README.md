@@ -15,3 +15,5 @@ Open `index.html` in a modern browser, or serve this directory with any static w
 - **P** Pause or resume
 
 Touch-friendly controls are included for smaller screens.
+
+Use the **Fullscreen** button above the game to expand the complete game panel to your screen. Press **Esc** or select **Exit Fullscreen** to return.

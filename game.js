@@ -34,6 +34,8 @@
   const startButton = document.querySelector("#start-button");
   const pauseButton = document.querySelector("#pause-button");
   const gameNumberElement = document.querySelector("#game-number");
+  const gameShell = document.querySelector(".game-shell");
+  const fullscreenButton = document.querySelector("#fullscreen-button");
 
   let board = [];
   let current = null;
@@ -340,6 +342,24 @@
     drawBoard();
   }
 
+  function updateFullscreenButton() {
+    const isFullscreen = document.fullscreenElement === gameShell;
+    fullscreenButton.textContent = isFullscreen ? "EXIT FULLSCREEN" : "FULLSCREEN";
+    fullscreenButton.setAttribute("aria-label", isFullscreen ? "Exit fullscreen" : "Enter fullscreen");
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement === gameShell) {
+        await document.exitFullscreen();
+      } else {
+        await gameShell.requestFullscreen();
+      }
+    } catch {
+      statusElement.textContent = "Fullscreen could not be opened. Check your browser settings and try again.";
+    }
+  }
+
   function performAction(action) {
     if (action === "left") movePiece(-1, 0);
     if (action === "right") movePiece(1, 0);
@@ -355,6 +375,12 @@
 
   startButton.addEventListener("click", startGame);
   pauseButton.addEventListener("click", togglePause);
+  if (gameShell.requestFullscreen && document.exitFullscreen) {
+    fullscreenButton.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+  } else {
+    fullscreenButton.hidden = true;
+  }
   document.querySelectorAll(".touch-controls [data-action]").forEach((button) => {
     button.addEventListener("click", () => performAction(button.dataset.action));
   });

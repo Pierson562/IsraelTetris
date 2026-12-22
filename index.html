@@ -59,7 +59,10 @@
           <div class="game-shell">
             <div class="game-topline">
               <span class="game-label"><span class="status-dot" aria-hidden="true"></span> ISRAELCRAFT ARCADE</span>
-              <span class="round-label">GAME NO. <span id="game-number">001</span></span>
+              <div class="game-topline-actions">
+                <span class="round-label">GAME NO. <span id="game-number">001</span></span>
+                <button class="button fullscreen-button" id="fullscreen-button" type="button" aria-label="Enter fullscreen">FULLSCREEN</button>
+              </div>
             </div>
             <div class="game-layout">
               <div class="board-wrap">
@@ -86,18 +89,17 @@
                 <p class="sidebar-hint">The next piece is always on file. The rest is up to you.</p>
               </aside>
             </div>
+            <div class="touch-controls" aria-label="Touch controls">
+              <button type="button" data-action="left" aria-label="Move left">←</button>
+              <button type="button" data-action="rotate" aria-label="Rotate piece">↻</button>
+              <button type="button" data-action="right" aria-label="Move right">→</button>
+              <button type="button" data-action="down" aria-label="Soft drop">↓</button>
+              <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
+            </div>
             <div class="game-foot">
               <span>OFFICIAL-ISH ISRAELCRAFT SCOREKEEPING</span>
               <span id="best-score">PERSONAL BEST: 000000</span>
             </div>
-          </div>
-
-          <div class="touch-controls" aria-label="Touch controls">
-            <button type="button" data-action="left" aria-label="Move left">←</button>
-            <button type="button" data-action="rotate" aria-label="Rotate piece">↻</button>
-            <button type="button" data-action="right" aria-label="Move right">→</button>
-            <button type="button" data-action="down" aria-label="Soft drop">↓</button>
-            <button type="button" data-action="drop" aria-label="Hard drop">DROP</button>
           </div>
         </div>
       </section>
